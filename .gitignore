@@ -1,0 +1,107 @@
+# ---------------------------------------------------------------
+# Secrets and local settings (NEVER commit these)
+# ---------------------------------------------------------------
+appsettings.Local.json
+appsettings.*.Local.json
+appsettings.Development.json
+appsettings.Production.json
+secrets.json
+*.secrets.json
+.env
+.env.*
+*.pfx
+*.p12
+*.snk
+*.publishsettings
+*.pubxml
+*.pubxml.user
+*.key
+*.pem
+!appsettings.example.json
+
+# ---------------------------------------------------------------
+# Visual Studio / VS Code / Rider
+# ---------------------------------------------------------------
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.DotSettings.user
+launchSettings.json
+
+# ---------------------------------------------------------------
+# Build output
+# ---------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+ARM/
+ARM64/
+[Ll]og/
+[Ll]ogs/
+*.log
+*.tmp
+*.cache
+*.pdb
+*.ilk
+*.exe
+*.dll
+!tools/**/*.dll
+
+# ---------------------------------------------------------------
+# NuGet / packages
+# ---------------------------------------------------------------
+packages/
+*.nupkg
+*.snupkg
+.nuget/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ---------------------------------------------------------------
+# UWP / MSIX / AppX packaging artifacts
+# ---------------------------------------------------------------
+AppPackages/
+BundleArtifacts/
+Generated_Files/
+Generated\ Files/
+*.appx
+*.appxbundle
+*.appxupload
+*.msix
+*.msixbundle
+*.msixupload
+*.appinstaller
+*_TemporaryKey.pfx
+*_StoreKey.pfx
+Package.StoreAssociation.xml
+MSBuild_Logs/
+ms-appx-web/
+
+# ---------------------------------------------------------------
+# Tests and coverage
+# ---------------------------------------------------------------
+TestResults/
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+.coverage/
+
+# ---------------------------------------------------------------
+# OS files
+# ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini

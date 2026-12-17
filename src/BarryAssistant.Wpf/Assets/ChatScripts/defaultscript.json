@@ -1,0 +1,242 @@
+{
+  "Intents": {
+    "Yes": {
+      "Description": "User confirms or agrees.",
+      "Examples": [
+        "yes",
+        "yeah",
+        "yep",
+        "correct",
+        "that's right"
+      ],
+      "MustContainAny": [
+        "yes",
+        "yeah",
+        "yep",
+        "correct",
+        "right"
+      ],
+      "ProblemWords": [],
+      "ExplicitPhrases": [],
+      "IsIncludedInClarification": false
+    },
+    "No": {
+      "Description": "User declines or disagrees.",
+      "Examples": [
+        "no",
+        "nope",
+        "not really",
+        "negative"
+      ],
+      "MustContainAny": [
+        "no",
+        "nope",
+        "negative"
+      ],
+      "ProblemWords": [],
+      "ExplicitPhrases": [],
+      "IsIncludedInClarification": false
+    },
+    "CantFindTicket": {
+      "Description": "User cannot find or has lost their parking ticket.",
+      "Examples": [
+        "I lost my ticket",
+        "I can't find my ticket",
+        "my ticket is missing"
+      ],
+      "MustContainAny": [
+        "ticket"
+      ],
+      "ProblemWords": [
+        "lost",
+        "missing",
+        "can't find",
+        "cant find",
+        "cannot find",
+        "don't have"
+      ],
+      "ExplicitPhrases": [
+        "lost my ticket",
+        "lost ticket",
+        "no ticket"
+      ],
+      "IsIncludedInClarification": true
+    },
+    "ReceiptQuery": {
+      "Description": "User wants a receipt or has a receipt question.",
+      "Examples": [
+        "I need a receipt",
+        "how do I get my receipt",
+        "where is my receipt"
+      ],
+      "MustContainAny": [
+        "receipt",
+        "invoice"
+      ],
+      "ProblemWords": [
+        "need",
+        "want",
+        "where",
+        "how",
+        "get",
+        "print"
+      ],
+      "ExplicitPhrases": [
+        "need a receipt",
+        "get my receipt"
+      ],
+      "IsIncludedInClarification": true
+    },
+    "SomethingElse": {
+      "Description": "User has a different problem not covered above.",
+      "Examples": [
+        "something else",
+        "another problem",
+        "different issue"
+      ],
+      "MustContainAny": [
+        "something else",
+        "another",
+        "different"
+      ],
+      "ProblemWords": [],
+      "ExplicitPhrases": [],
+      "IsIncludedInClarification": true
+    },
+    "Unclear": {
+      "Description": "The intent could not be determined.",
+      "Examples": [
+        "umm",
+        "I don't know"
+      ],
+      "MustContainAny": [],
+      "ProblemWords": [],
+      "ExplicitPhrases": [],
+      "IsIncludedInClarification": false
+    }
+  },
+  "States": {
+    "Greeting": {
+      "BotMessage": "Hi, I'm Barry, your parking assistant. How can I help you today?",
+      "Buttons": [
+        "I can't find my ticket",
+        "I need a receipt",
+        "Something else"
+      ],
+      "TimeoutSeconds": 15,
+      "Action": null,
+      "Transitions": {
+        "CantFindTicket": "AskPlate",
+        "ReceiptQuery": "ReceiptHelp",
+        "SomethingElse": "Escalate",
+        "ClarifyCantFindTicket": "ClarifyTicket",
+        "ClarifyReceiptQuery": "ClarifyReceipt",
+        "Unclear": "ClarifyGeneric",
+        "Yes": "Confirm",
+        "No": "Greeting"
+      }
+    },
+    "ClarifyTicket": {
+      "BotMessage": "I can help with a missing ticket. Could you tell me if the ticket was lost, or if you simply cannot find it?",
+      "Buttons": [
+        "It was lost",
+        "I can't find it"
+      ],
+      "TimeoutSeconds": 15,
+      "Action": null,
+      "Transitions": {
+        "CantFindTicket": "AskPlate",
+        "Yes": "AskPlate",
+        "No": "Escalate",
+        "Unclear": "Escalate"
+      }
+    },
+    "AskPlate": {
+      "BotMessage": "No problem. Can you tell me your vehicle registration number?",
+      "Buttons": [],
+      "TimeoutSeconds": 20,
+      "Action": null,
+      "Transitions": {
+        "Unclear": "Escalate"
+      }
+    },
+    "ReceiptHelp": {
+      "BotMessage": "You can get a paperless receipt by scanning the QR code on the screen. Would you like me to guide you?",
+      "Buttons": [
+        "Yes",
+        "No"
+      ],
+      "TimeoutSeconds": 15,
+      "Action": null,
+      "Transitions": {
+        "Yes": "ReceiptGuide",
+        "No": "Greeting",
+        "Unclear": "Escalate"
+      }
+    },
+    "ClarifyReceipt": {
+      "BotMessage": "Are you after a receipt for a payment you just made?",
+      "Buttons": [
+        "Yes",
+        "No"
+      ],
+      "TimeoutSeconds": 15,
+      "Action": null,
+      "Transitions": {
+        "Yes": "ReceiptHelp",
+        "No": "Escalate",
+        "Unclear": "Escalate"
+      }
+    },
+    "ReceiptGuide": {
+      "BotMessage": "Great - simply scan the QR code shown at the bottom of the screen with your phone to receive your receipt by email.",
+      "Buttons": [],
+      "TimeoutSeconds": 10,
+      "Action": null,
+      "Transitions": {
+        "Unclear": "Greeting"
+      }
+    },
+    "ClarifyGeneric": {
+      "BotMessage": "Sorry, I didn't quite catch that. Could you rephrase, or would you like to talk to a person?",
+      "Buttons": [
+        "Try again",
+        "Talk to agent"
+      ],
+      "TimeoutSeconds": 15,
+      "Action": null,
+      "Transitions": {
+        "Yes": "Greeting",
+        "No": "Greeting",
+        "Unclear": "Escalate"
+      }
+    },
+    "Confirm": {
+      "BotMessage": "Thanks for confirming. Is there anything else I can help with?",
+      "Buttons": [
+        "No",
+        "Yes"
+      ],
+      "TimeoutSeconds": 15,
+      "Action": null,
+      "Transitions": {
+        "Yes": "Greeting",
+        "No": "End"
+      }
+    },
+    "Escalate": {
+      "BotMessage": "Let me connect you with a support agent who can help further.",
+      "Buttons": [],
+      "TimeoutSeconds": 5,
+      "Action": "TransferToCallCenter",
+      "Transitions": {}
+    },
+    "End": {
+      "BotMessage": "Thanks for using BeyondPark. Have a great day!",
+      "Buttons": [],
+      "TimeoutSeconds": 5,
+      "Action": "EndCallAndLogRedirect",
+      "Transitions": {}
+    }
+  }
+}
